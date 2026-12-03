@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import ConsoleProvider from "@/components/Console";
+import AmbientSolarFlow from "@/components/AmbientSolarFlow";
 import { Analytics } from "@vercel/analytics/next"
 
 // Initialize Gilroy font
@@ -61,9 +62,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${gilroy.variable} font-gilroy antialiased`}>
+      <body className={`${gilroy.variable} font-gilroy antialiased relative`}>
+        <AmbientSolarFlow />
         <ConsoleProvider />
-        {children}
+        <div className="relative z-10">{children}</div>
         <Analytics />
       </body>
     </html>
